@@ -1,0 +1,15 @@
+---
+Name: siteconfig-rest-admin
+---
+SilverStripe\Admin\Api\ResourceRegistry:
+  served_classes:
+    - class: SilverStripe\SiteConfig\SiteConfig
+      module: siteconfig
+      name: site-config
+      singleton: true
+      record_method: current_site_config
+SilverStripe\Admin\Api\MenuBuilder:
+  component_sections:
+    SilverStripe\SiteConfig\SiteConfigLeftAndMain:
+      component: SettingsScreen
+      resources: [siteconfig/site-config]
